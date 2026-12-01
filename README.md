@@ -2,7 +2,7 @@
 
 An end-to-end, explainable ML project built on the [Student Stress Factors](https://www.kaggle.com/datasets/samyakb/student-stress-factors) survey dataset, for an undergraduate Machine Learning course.
 
----
+
 
 ## 1. The Real-Life Problem
 
@@ -12,9 +12,8 @@ Student stress is a widespread issue linked to declining academic performance, p
 
 **Problem statement:** given 5 ordinal survey responses, predict a student's self-reported stress level (1–5) and explain the prediction.
 
----
 
-## 2. The Dataset — What We Actually Found
+2. The Dataset — What We Actually Found
 
 | Property | Value |
 |---|---|
@@ -26,23 +25,23 @@ Student stress is a widespread issue linked to declining academic performance, p
 | Missing values | None |
 
 **Features:**
-- `sleep_quality` — self-rated sleep quality
-- `headache_frequency` — headaches per week
-- `academic_performance` — self-rated academic performance
-- `study_load` — self-rated study workload
-- `extracurricular_frequency` — extracurricular activity frequency per week
+- sleep_quality — self-rated sleep quality
+- headache_frequency — headaches per week
+- academic_performance — self-rated academic performance
+- study_load— self-rated study workload
+- extracurricular_frequency — extracurricular activity frequency per week
 
-### ⚠️ Critical data-quality finding
+ ⚠️ Critical data-quality finding
 
 The raw 520-row file is **only 104 unique survey responses, each duplicated exactly 5 times**. We discovered this during inspection (Notebook 01) and confirmed it causes real data leakage (Notebook 03): splitting the *raw* 520 rows into train/test let **every single test row's exact combination also appear in training**, inflating apparent accuracy to ~94–95% through memorization, not learning.
 
 **We fixed this by deduplicating before splitting.** All modeling, evaluation, and SHAP results in this project are computed honestly on the **104 unique rows** (83 train / 21 test). This is reported transparently rather than hidden, per the project's "do not fabricate results" requirement — and it's arguably the single most important academic lesson of this project.
 
----
 
-## 3. Project Structure
 
-```
+ 3. Project Structure
+
+
 student-stress-ml/
 ├── dataset/
 │   ├── Student_Stress_Factors_raw.csv        # original file, untouched
@@ -67,15 +66,14 @@ student-stress-ml/
 ├── visualizations/                # all 14 required PNG plots
 ├── requirements.txt
 └── README.md
-```
+
 
 Notebooks are numbered and meant to be run **in order** — each one loads the previous notebook's saved output from `models/` or `dataset/`, so you can re-run any single notebook without re-running all of them from scratch (except 01→02→03 must run once first to create the needed files).
 
----
 
-## 4. Setup & Execution
+ 4. Setup & Execution
 
-```bash
+bash
 # 1. Create and activate a virtual environment (recommended)
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
@@ -88,17 +86,17 @@ jupyter notebook notebooks/
 
 # 4. Launch the Streamlit app (after running all notebooks at least once)
 streamlit run app/app.py
-```
+
 
 The app has 4 pages (sidebar navigation): **Home**, **Prediction**, **Explainability**, **Model Performance**. It loads `models/best_model.joblib` and `models/scaler.joblib` — it never retrains on the fly.
 
----
+
 
 ## 5. Feature Selection Summary
 
 Three independent methods (correlation, Random Forest importance, SelectKBest F-test) all agree `study_load` is the most informative feature, with `sleep_quality` next. No feature was dropped: the dataset only has 5 features to begin with, none are redundant (no strong inter-feature correlation), and none scored low enough across all three methods to justify removal.
 
----
+
 
 ## 6. Model Comparison (honest, post-deduplication results)
 
@@ -115,7 +113,7 @@ Three independent methods (correlation, Random Forest importance, SelectKBest F-
 
 **How to read this:** random guessing on a balanced 5-class problem scores ~20%, so ~38% is a real, if modest, signal — not a strong one. The best model's macro-average ROC-AUC is ~0.62, showing some ability to rank/separate stress levels even where top-1 accuracy is limited. This is an expected, honest result for a dataset with only 104 unique rows and the strongest feature correlating at only r≈0.39 with the target — **not** a sign of a bug, and it's a more trustworthy number than the inflated ~94% that the un-deduplicated data would have produced.
 
----
+
 
 ## 7. Explainability (SHAP)
 
@@ -126,7 +124,7 @@ The best model (SVM) isn't tree-based, so `shap.KernelExplainer` is used (works 
 
 **Global vs. local interpretability:** global plots show which features the model relies on *overall* (useful for institutional policy); the waterfall plot shows why the model made *one specific* prediction (useful for a counselor discussing one student's case).
 
----
+
 
 ## 8. How the Complete System Works (End-to-End)
 
@@ -139,12 +137,13 @@ The best model (SVM) isn't tree-based, so `shap.KernelExplainer` is used (works 
 7. **SHAP explainability** (`07`) explains the saved best model's predictions globally and locally.
 8. **The Streamlit app** (`app/app.py`) loads the saved model, scaler, and metadata to let a user enter survey answers, see a prediction, see SHAP explanations, and review model performance — all without ever retraining.
 
----
+
 
 ## 9. Limitations (be upfront about these with your instructor)
 
 - Only 104 truly unique survey responses — a very small dataset for 5-class classification.
 - Modest predictive accuracy (~38%) reflects weak-to-moderate real correlation between these 5 features and stress, not a modeling error.
 - The original Kaggle file's duplication (5x) appears to be a data-collection or publishing artifact, not something this project can fix — only something it must evaluate around correctly.
-#   M L - p r o j e c t - s t u d e n t - s t r e s s - p r e d i c t i o n  
+#   M L - p r o j e c t - s t u d e n t - s t r e s s - p r e d i c t i o n 
+ 
  
