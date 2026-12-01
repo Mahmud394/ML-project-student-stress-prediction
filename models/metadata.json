@@ -1,0 +1,29 @@
+{
+  "best_model_name": "SVM",
+  "needs_scaling": true,
+  "is_xgboost": false,
+  "features": [
+    "sleep_quality",
+    "headache_frequency",
+    "academic_performance",
+    "study_load",
+    "extracurricular_frequency"
+  ],
+  "classes": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_accuracy": 0.381,
+  "test_f1_macro": 0.3667,
+  "macro_auc": 0.62218,
+  "per_class_auc": {
+    "class_1": 0.6625,
+    "class_2": 0.7206,
+    "class_3": 0.675,
+    "class_4": 0.3676,
+    "class_5": 0.6852
+  }
+}

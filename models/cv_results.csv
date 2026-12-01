@@ -1,0 +1,7 @@
+Model,Best Params,CV F1-macro (mean),CV F1-macro (std)
+Logistic Regression,{'C': 10},0.2227,0.1193
+Decision Tree,"{'max_depth': 5, 'min_samples_leaf': 1}",0.2896,0.0397
+Random Forest,"{'max_depth': 10, 'n_estimators': 200}",0.312,0.1523
+KNN,{'n_neighbors': 7},0.2687,0.1151
+SVM,"{'C': 1, 'kernel': 'rbf'}",0.2791,0.1066
+XGBoost,"{'max_depth': 5, 'n_estimators': 200}",0.241,0.0819
